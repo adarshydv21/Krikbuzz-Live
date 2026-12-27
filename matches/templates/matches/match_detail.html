@@ -1,0 +1,79 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Details | Krikbuzz</title>
+    <link rel="stylesheet" href="{% static 'matches/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">KRIK<span>BUZZ</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#matches">Match Centre</a>
+    </nav>
+</header>
+
+<section class="matches-section">
+    <p class="tag">MATCH CENTRE / DETAILS</p>
+
+    <h1 style="font-size:35px; margin-bottom:25px;">
+        {{ match.team1 }} VS {{ match.team2 }}
+    </h1>
+
+    <div class="match-card">
+        <div class="match-top">
+            <span>{{ match.match_type }}</span>
+            <span class="status">{{ match.status }}</span>
+        </div>
+
+        <div class="teams">
+            <div class="team">
+                <h3>{{ match.team1 }}</h3>
+                <p>{{ match.score1 }}</p>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="team">
+                <h3>{{ match.team2 }}</h3>
+                <p>{{ match.score2 }}</p>
+            </div>
+        </div>
+
+        <div class="match-bottom">
+            <span>Overs: {{ match.overs }}</span>
+            <span>LIVE</span>
+        </div>
+    </div>
+
+    <div style="margin-top:35px;">
+        <h2>Ball-by-Ball Commentary</h2>
+
+        <div class="match-card" style="margin-top:20px;">
+            {% for ball in commentary %}
+                <p style="padding:12px 0; border-bottom:1px solid #293953;">
+                    {{ ball }}
+                </p>
+            {% empty %}
+                <p>No commentary available.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <br>
+    <a href="/" class="hero-btn">← Back to Home</a>
+</section>
+
+<footer>
+    <h2>KRIK<span>BUZZ</span></h2>
+    <p>Your Cricket. Your Passion. Your Hub.</p>
+    <p>© 2026 Krikbuzz. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

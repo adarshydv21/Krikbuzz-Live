@@ -1,0 +1,78 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krikbuzz | Cricket Hub</title>
+    <link rel="stylesheet" href="{% static 'matches/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">KRIK<span>BUZZ</span></div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#matches">Match Centre</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="tag">THE HOME OF CRICKET</p>
+        <h1>EVERY BALL.<br><span>EVERY MOMENT.</span></h1>
+        <p>Stay connected with the game you love.</p>
+        <a href="#matches" class="hero-btn">EXPLORE MATCHES</a>
+    </div>
+</section>
+
+<section class="matches-section" id="matches">
+    <div class="section-heading">
+        <div>
+            <p class="tag">LIVE CRICKET ACTION</p>
+            <h2>Match Centre</h2>
+        </div>
+        <span class="live-label">● LIVE MATCH</span>
+    </div>
+
+    {% for match in live_matches %}
+    <div class="match-card">
+        <div class="match-top">
+            <span>{{ match.match_type }}</span>
+            <span class="status">{{ match.status }}</span>
+        </div>
+
+        <div class="teams">
+            <div class="team">
+                <h3>{{ match.team1 }}</h3>
+                <p>{{ match.score1 }}</p>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="team">
+                <h3>{{ match.team2 }}</h3>
+                <p>{{ match.score2 }}</p>
+            </div>
+        </div>
+
+        <div class="match-bottom">
+            <span>{{ match.overs }}</span>
+            <a href="{% url 'match_detail' match.id %}">VIEW DETAILS →</a>
+        </div>
+    </div>
+    {% empty %}
+    <p class="empty">No matches available right now.</p>
+    {% endfor %}
+</section>
+
+<footer id="about">
+    <h2>KRIK<span>BUZZ</span></h2>
+    <p>Your Cricket. Your Passion. Your Hub.</p>
+    <p>© 2026 Krikbuzz. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
